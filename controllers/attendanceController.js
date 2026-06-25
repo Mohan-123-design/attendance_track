@@ -7,7 +7,6 @@ function formatDuration(milliseconds) {
   var hours = Math.floor(totalSeconds / 3600);
   var minutes = Math.floor((totalSeconds % 3600) / 60);
   var seconds = totalSeconds % 60;
-
   var result = "";
   if (hours > 0) result += hours + " hour" + (hours > 1 ? "s" : "") + " ";
   if (minutes > 0) result += minutes + " minute" + (minutes > 1 ? "s" : "") + " ";
@@ -129,7 +128,6 @@ var leaveRoom = async function (req, res) {
     var leaveTime = new Date();
     var diff = leaveTime - activeSession.joinTime;
     var durationText = formatDuration(diff);
-
     activeSession.leaveTime = leaveTime;
     activeSession.totalDuration = durationText;
     activeSession.isActive = false;
@@ -157,7 +155,6 @@ var leaveRoom = async function (req, res) {
     });
   }
 };
-
 var getAttendance = async function (req, res) {
   try {
     var roomId = parseInt(req.params.roomId);
@@ -178,7 +175,6 @@ var getAttendance = async function (req, res) {
     }
 
     var records = await Attendance.find({ roomId: roomId });
-
     if (records.length === 0) {
       return res.status(200).json({
         success: true,
@@ -188,11 +184,9 @@ var getAttendance = async function (req, res) {
     }
 
     var roster = [];
-
     for (var i = 0; i < records.length; i++) {
       var record = records[i];
       var user = await User.findOne({ id: record.userId });
-
       roster.push({
         sessionId: record.id,
         user: {
@@ -223,6 +217,5 @@ var getAttendance = async function (req, res) {
     });
   }
 };
-
 
 module.exports = { joinRoom, leaveRoom, getAttendance };
