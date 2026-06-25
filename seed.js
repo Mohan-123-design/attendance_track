@@ -17,29 +17,21 @@ async function seed() {
   await Attendance.deleteMany({});
   await Counter.deleteMany({});
   console.log("🗑️  Cleared old data\n");
-  const alice = await User.create({ name: "Alice Trainer", email: "alice@example.com", role: "Trainer" });
-  const bob = await User.create({ name: "Bob Student", email: "bob@example.com", role: "Participant" });
-  const carol = await User.create({ name: "Carol Student", email: "carol@example.com", role: "Participant" });
+  const trainer1 = await User.create({ name: "Trainer 1", email: "trainer1@example.com", role: "Trainer" });
+  const stu1 = await User.create({ name: "Student 1", email: "stu1@example.com", role: "Participant" });
+  const stu2 = await User.create({ name: "Student 2", email: "stu2@example.com", role: "Participant" });
   const room = await Room.create({
     name: "JavaScript Basics – Batch 3",
     description: "Introduction to JS for beginners",
-    createdBy: alice.id,
+    createdBy: trainer1.id,
   });
 
+  console.log("Seed complete! Use these in Postman:");
   console.log("────────────────────────────────────────");
-  console.log("  ✅ Seed complete! Use these in Postman:");
-  console.log("────────────────────────────────────────");
-  console.log(`  Room id    :  ${room.id}    ← use in the URL`);
-  console.log(`  Trainer id :  ${alice.id}   (Alice – role: Trainer)`);
-  console.log(`  User id 1  :  ${bob.id}     (Bob   – role: Participant)`);
-  console.log(`  User id 2  :  ${carol.id}   (Carol – role: Participant)`);
-  console.log("────────────────────────────────────────\n");
-  console.log("  Example URLs:");
-  console.log(`  POST http://localhost:3000/api/v1/rooms/${room.id}/join`);
-  console.log(`  POST http://localhost:3000/api/v1/rooms/${room.id}/leave`);
-  console.log(`  GET  http://localhost:3000/api/v1/rooms/${room.id}/attendance?userId=${alice.id}`);
-  console.log("────────────────────────────────────────\n");
-
+  console.log(`  Room id    :  ${room.id}`);
+  console.log(`  Trainer id :  ${trainer1.id}`);
+  console.log(`  User id 1  :  ${stu1.id}`);
+  console.log(`  User id 2  :  ${stu2.id}`);
   await mongoose.disconnect();
 }
 

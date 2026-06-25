@@ -1,40 +1,31 @@
-
 const mongoose = require("mongoose");
 const Counter = require("./Counter");
-
 const attendanceSchema = new mongoose.Schema(
   {
     id: {
       type: Number,
       unique: true,
     },
-
     roomId: {
       type: Number,
       required: true,
     },
-
     userId: {
       type: Number,
       required: true,
     },
-
     joinTime: {
       type: Date,
       required: true,
     },
-
     leaveTime: {
       type: Date,
       default: null,
     },
-
-
     totalDuration: {
       type: String,
       default: null,
     },
-
     isActive: {
       type: Boolean,
       default: true,

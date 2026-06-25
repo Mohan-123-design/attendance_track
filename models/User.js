@@ -1,26 +1,20 @@
-
 const mongoose = require("mongoose");
 const Counter = require("./Counter");
-
 const userSchema = new mongoose.Schema(
   {
-
     id: {
       type: Number,
       unique: true,
     },
-
     name: {
       type: String,
       required: true,
     },
-
     email: {
       type: String,
       required: true,
       unique: true,
     },
-
     role: {
       type: String,
       enum: ["Trainer", "Participant"],
@@ -32,7 +26,6 @@ const userSchema = new mongoose.Schema(
     id: false,
   }
 );
-
 
 userSchema.pre("save", async function (next) {
   if (this.isNew) {

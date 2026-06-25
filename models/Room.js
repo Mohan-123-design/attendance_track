@@ -1,24 +1,19 @@
-
 const mongoose = require("mongoose");
 const Counter = require("./Counter");
-
 const roomSchema = new mongoose.Schema(
   {
     id: {
       type: Number,
       unique: true,
     },
-
     name: {
       type: String,
       required: true,
     },
-
     description: {
       type: String,
       default: "",
     },
-
     createdBy: {
       type: Number,
     },

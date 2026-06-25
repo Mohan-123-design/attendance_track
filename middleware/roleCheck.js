@@ -1,11 +1,9 @@
 const User = require("../models/User");
-
 function requireRole(role) {
   return async function (req, res, next) {
     try {
       var rawId = req.body.userId || req.query.userId;
       var userId = parseInt(rawId);
-
       if (isNaN(userId)) {
         return res.status(400).json({
           success: false,
